@@ -1,0 +1,79 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+/* Colores de los 6 cuadros, iguales en ambas secciones para comparar */
+.caja {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  border-radius: 6px;
+}
+.caja1 { background-color: #e74c3c; }
+.caja2 { background-color: #e67e22; }
+.caja3 { background-color: #f1c40f; }
+.caja4 { background-color: #2ecc71; height: auto;} /*se modifica la caja al espacio que se necesita*/
+.caja5 { background-color: #3498db; }
+.caja6 { background-color: #9b59b6; }
+
+/* ===========================================
+   FLEXBOX: acomoda los cuadros en 1 dimensión
+   (una fila o una columna)
+   =========================================== */
+.contenedor-flex {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.contenedor-flex .caja {
+  flex: 1 1 150px; /* crece, se encoge, base de 150px */
+}
+
+/* ===========================================
+   GRID: acomoda los cuadros en 2 dimensiones
+   (filas Y columnas al mismo tiempo)
+   =========================================== */
+.contenedor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+/* ===========================================
+   RESPONSIVE: en pantallas pequeñas (celular),
+   cambiamos el comportamiento de ambos contenedores
+   =========================================== */
+@media (max-width: 600px) {
+  .contenedor-flex {
+    flex-direction: column; /* de fila pasa a columna */
+  }
+
+  .contenedor-grid {
+    grid-template-columns: repeat(2, 1fr); /* de 3 columnas pasa a 2 */
+  }
+}
+
+.img1 {
+  display: grid;
+  width: 100%; /*se modifica el ancho*/
+  height: 100%; /*se modifica el alto*/
+}
+
+.img2{
+  display: grid;
+  height: 100%;
+}
+
+.caja3 p{
+  height: 100%;
+}
